@@ -40,4 +40,8 @@ public class Helper {
     static String combinePostfix(Character op, String op2, String op1) {
         return op1 + op2 + String.valueOf(op);
     }
+
+    static String combinePostfixToken(Character op, String op2, String op1) {
+        return op1 + " " + op2 + " " + String.valueOf(op);
+    }
 }

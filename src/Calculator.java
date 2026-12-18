@@ -4,31 +4,30 @@ import java.util.Stack;
 
 public class Calculator {
     public static double calculateWithPostfix(String expr) {
-        String postfixExpr = Converter.infixToPostfix(expr);
+        String postfixExpr = Converter.infixToPostfixTokens(expr);
+        String[] tokens = postfixExpr.trim().split("\\s+");
 
         Stack<Double> operands = new Stack<>();
-        for (Character c : postfixExpr.toCharArray()) {
-            if (Character.isDigit(c)) {
-                operands.push((double) (c - '0'));
-            } else {
+        for (String token : tokens) {
+            if (isOperator(token)) {
                 double op2 = operands.pop();
                 double op1 = operands.pop();
 
                 double result = 0;
-                switch (c) {
-                    case '+':
+                switch (token) {
+                    case "+":
                         result = op1 + op2;
                         break;
-                    case '-':
+                    case "-":
                         result = op1 - op2;
                         break;
-                    case '*':
+                    case "*":
                         result = op1 * op2;
                         break;
-                    case '/':
+                    case "/":
                         result = op1 / op2;
                         break;
-                    case '^':
+                    case "^":
                         result = Math.pow(op1, op2);
                         break;
                     
@@ -37,9 +36,15 @@ public class Calculator {
                 }
 
                 operands.push(result);
+            } else {
+                operands.push(Double.valueOf(token));
             }
         }
 
         return operands.pop();
     }
+
+    private static boolean isOperator(String token) {
+    return token.equals("+") || token.equals("-") || token.equals("*") || token.equals("/") || token.equals("^");
+}
 }

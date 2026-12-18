@@ -31,7 +31,7 @@ public class Main {
                     System.out.println("The postfix expression is: " + Converter.infixToPostfix(expr));
                     break;
                 case 2:
-                    System.out.println("Please enter your desired numeric expression: ");
+                    System.out.println("Please enter your desired numeric expression (Seprated by spaces): ");
                     expr = sc.nextLine();
                     System.out.println("The result is: " + Calculator.calculateWithPostfix(expr));
                     break;
