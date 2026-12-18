@@ -80,37 +80,56 @@ public class Converter {
         return operands.pop();
     }
 
-    // generating space separeted postfix for evaluation
+    // generating space separated postfix for evaluation
     public static String infixToPostfixTokens(String expr) {
         Stack<String> operands = new Stack<>();
         Stack<Character> operators = new Stack<>();
+        boolean expectOperand = true; // true when an operand is expeceted
 
         for (int i = 0; i < expr.length(); i++) {
             char c = expr.charAt(i);
             if (c == ' ') continue;
 
-            if (definedOperators.contains(c)) {
+            // '-' where an operand is expected
+            if (c == '-' && expectOperand) {
+                StringBuilder num = new StringBuilder();
+                num.append(c);
+                i++;
+                while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
+                    num.append(expr.charAt(i));
+                    i++;
+                }
+                i--; // step back so the for loop doesn't skip the next character
+                operands.push(num.toString());
+                expectOperand = false;
+            } else if (definedOperators.contains(c)) {
                 while (!operators.isEmpty() && operators.peek() != '(' && !Helper.isPre(c, operators.peek())) {
                     String combined = Helper.combinePostfixToken(operators.pop(), operands.pop(), operands.pop());
                     operands.push(combined);
                 }
                 operators.push(c);
+                expectOperand = true;
             } else if (c == '(') {
                 operators.push(c);
+                expectOperand = true;
             } else if (c == ')') {
                 while (!operators.isEmpty() && operators.peek() != '(') {
                     String combined = Helper.combinePostfixToken(operators.pop(), operands.pop(), operands.pop());
                     operands.push(combined);
                 }
-                operators.pop();
+                if (!operators.isEmpty()) {
+                    operators.pop();
+                }
+                expectOperand = false;
             } else {
                 StringBuilder num = new StringBuilder();
                 while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
                     num.append(expr.charAt(i));
                     i++;
                 }
-                i--; // step back so the for doesn't skip the next character
+                i--; // step back so the for loop doesn't skip the next character
                 operands.push(num.toString());
+                expectOperand = false;
             }
         }
 
