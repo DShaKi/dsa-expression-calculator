@@ -4,7 +4,7 @@ A mini Java CLI calculator that converts Infix expressions to Prefix and Postfix
 
 ## Features
 - Convert Infix expressions to **Prefix** and **Postfix** notation (supports `+`, `-`, `*`, `/`, `^`, and parentheses)
-- Evaluate Infix expressions via Postfix conversion (single-digit numbers)
+- Evaluate Infix expressions via Postfix conversion (multi digit numbers, negative numbers and negative parentheses)
 
 ## Project Structure
 - `src/Main.java` — CLI menu and user input
