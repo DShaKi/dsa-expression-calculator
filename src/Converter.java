@@ -92,16 +92,22 @@ public class Converter {
 
             // '-' where an operand is expected
             if (c == '-' && expectOperand) {
-                StringBuilder num = new StringBuilder();
-                num.append(c);
-                i++;
-                while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
-                    num.append(expr.charAt(i));
+                if (i + 1 < expr.length() && expr.charAt(i + 1) == '(') {
+                    operands.push("0");
+                    operators.push('-');
+                    expectOperand = true;
+                } else {
+                    StringBuilder num = new StringBuilder();
+                    num.append(c);
                     i++;
+                    while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
+                        num.append(expr.charAt(i));
+                        i++;
+                    }
+                    i--; // step back so the for loop doesn't skip the next character
+                    operands.push(num.toString());
+                    expectOperand = false;
                 }
-                i--; // step back so the for loop doesn't skip the next character
-                operands.push(num.toString());
-                expectOperand = false;
             } else if (definedOperators.contains(c)) {
                 while (!operators.isEmpty() && operators.peek() != '(' && !Helper.isPre(c, operators.peek())) {
                     String combined = Helper.combinePostfixToken(operators.pop(), operands.pop(), operands.pop());
