@@ -92,14 +92,19 @@ public class Converter {
 
             // '-' where an operand is expected
             if (c == '-' && expectOperand) {
-                if (i + 1 < expr.length() && expr.charAt(i + 1) == '(') {
+                int next = i + 1;
+                while (next < expr.length() && expr.charAt(next) == ' ') {
+                    next++;
+                }
+
+                if (next < expr.length() && expr.charAt(next) == '(') {
                     operands.push("0");
                     operators.push('-');
                     expectOperand = true;
                 } else {
                     StringBuilder num = new StringBuilder();
                     num.append(c);
-                    i++;
+                    i = next;
                     while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
                         num.append(expr.charAt(i));
                         i++;
